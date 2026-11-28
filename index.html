@@ -425,6 +425,23 @@ textarea.ta:focus{box-shadow:inset 0 0 0 1.5px var(--coral),0 0 0 4px var(--cora
 .shop-closed .stat.hot{background:#6B5A55;box-shadow:none}
 .shop-closed .pulse::after{animation:none}
 .tb-left{display:flex;align-items:center;gap:10px;min-height:38px;flex-wrap:wrap}
+.btn-ship{grid-column:1/-1;position:relative;overflow:hidden;background:var(--ink);color:#fff;box-shadow:0 8px 18px -12px rgba(42,28,25,.9)}
+@media (hover:hover){.btn-ship:not(.shipping):hover{background:#3B2A27}}
+.btn-ship.shipping{transform:none!important;cursor:default}
+.ship-lbl{display:inline-flex;align-items:center;gap:7px}
+.ship-scene{position:absolute;inset:0;pointer-events:none}
+.ship-road{position:absolute;left:10px;right:10px;bottom:7px;height:1px;opacity:0;transition:opacity .3s;
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.4) 0 7px,transparent 7px 14px);background-size:14px 1px}
+.btn-ship.driving .ship-road{opacity:1;animation:road .25s linear infinite}
+@keyframes road{to{background-position:-14px 0}}
+.ship-rig{position:absolute;left:50%;top:50%;width:40px;height:22px;margin:-13px 0 0 -20px;visibility:hidden}
+.ship-rig::before{content:"";position:absolute;right:calc(100% + 3px);top:5px;width:16px;height:10px;opacity:0;transition:opacity .2s;
+  background:repeating-linear-gradient(180deg,transparent 0 2px,rgba(255,255,255,.75) 2px 3.2px)}
+.btn-ship.driving .ship-rig::before{opacity:1}
+.btn .ship-truck{position:absolute;left:0;top:0;width:40px;height:22px;transform-origin:50% 100%}
+.btn .ship-box{position:absolute;left:6px;top:2px;width:12px;height:11px;visibility:hidden}
+.ship-done{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:7px;opacity:0;font-weight:600}
+.ship-done svg{width:16px;height:16px}
 .legend{display:flex;flex-direction:column;gap:8px;margin-top:16px}
 .lg-row{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:16px;background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
 .lg-row.r3{background:linear-gradient(90deg,#FFF6D6,#FFFCEF);box-shadow:inset 0 0 0 1.5px #F3D27A}
@@ -551,6 +568,7 @@ textarea.ta:focus{box-shadow:inset 0 0 0 1.5px var(--coral),0 0 0 4px var(--cora
   <symbol id="i-mute" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6v4h2.5l3.5 3V3L5 6z" fill="currentColor" fill-opacity=".12"/><path d="M11 6l3.5 4m0-4L11 10"/></g></symbol>
   <symbol id="i-dice" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="12" height="12" rx="3"/></g><g fill="currentColor"><circle cx="5.5" cy="5.5" r="1.1"/><circle cx="10.5" cy="10.5" r="1.1"/><circle cx="8" cy="8" r="1.1"/></g></symbol>
   <symbol id="i-alert" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="8" cy="8" r="6"/><path d="M8 5v3.5M8 11v.01"/></g></symbol>
+  <symbol id="i-truck" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"><path d="M1.5 3.8h8v7.4h-8zM9.5 6.3h2.9l2.1 2.5v2.4h-5"/><circle cx="4.5" cy="12" r="1.5" fill="currentColor"/><circle cx="11.6" cy="12" r="1.5" fill="currentColor"/></g></symbol>
   <symbol id="i-list" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M7 4h7M7 8h7M7 12h7"/></g><g fill="currentColor"><circle cx="3.2" cy="4" r="1.7"/><circle cx="3.2" cy="8" r="1.7"/><circle cx="3.2" cy="12" r="1.7"/></g></symbol>
   <symbol id="i-trash" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4.5h11M6.5 4.5V3h3v1.5M4 4.5l.7 8.6c.1.8.6 1.4 1.4 1.4h3.8c.8 0 1.3-.6 1.4-1.4l.7-8.6M6.8 7.2v4.6M9.2 7.2v4.6"/></g></symbol>
   <symbol id="i-sparkle" viewBox="0 0 16 16"><path fill="currentColor" d="M8 1c.5 3.2 2.3 5 5.5 5.5C10.3 7 8.5 8.8 8 12 7.5 8.8 5.7 7 2.5 6.5 5.7 6 7.5 4.2 8 1zm4.5 9c.2 1.4 1 2.2 2.5 2.5-1.5.3-2.3 1.1-2.5 2.5-.3-1.4-1.1-2.2-2.5-2.5 1.4-.3 2.2-1.1 2.5-2.5z"/></symbol>
@@ -707,6 +725,7 @@ textarea.ta:focus{box-shadow:inset 0 0 0 1.5px var(--coral),0 0 0 4px var(--cora
         </div>
 
         <div class="g-title">Dane</div>
+        <button class="danger" id="clearRevBtn" style="margin-bottom:10px">Wyzeruj utarg</button>
         <button class="danger" id="delDeclinedBtn" style="margin-bottom:10px">Usuń odrzucone zamówienia</button>
         <button class="danger" id="resetBtn">Przywróć przykładowe zamówienia</button>
         <div class="tiny">Ukryte menu · przytrzymaj logo lub ⌘ ,</div>
@@ -975,6 +994,20 @@ const Sound = (() => {
     item(r) { if (!ok()) return; tone({f: 620 + r * 170, f2: 980 + r * 240, dur: .1, vol: .13}); },
     shopOpen() { if (!ok()) return; [2093, 2637, 3136, 2637, 3520].forEach((f, i) => glass(f, i * .065 + Math.random() * .02, .075, .9)); tone({f: 520, f2: 780, dur: .16, vol: .06}); },
     shopClose() { if (!ok()) return; tone({f: 523, f2: 392, type: 'triangle', dur: .2, vol: .13}); tone({f: 392, f2: 262, type: 'triangle', t: .12, dur: .3, vol: .12}); noise({t: .36, dur: .03, vol: .16, f: 2600, q: 2}); tone({f: 150, t: .37, dur: .14, vol: .18}); },
+    roll() { if (!ok()) return; noise({dur: .45, vol: .035, f: 300, f2: 900, q: .7, attack: .1}); },
+    toss() { if (!ok()) return; noise({dur: .22, vol: .06, f: 700, f2: 2600, q: 1.2, attack: .03}); },
+    thud() { if (!ok()) return; tone({f: 150, f2: 62, dur: .2, vol: .26}); noise({dur: .08, vol: .12, f: 380, type: 'lowpass'}); noise({t: .02, dur: .05, vol: .05, f: 2200, q: 2}); },
+    drive() {
+      if (!ok()) return;
+      tone({f: 740, type: 'square', dur: .07, vol: .035}); tone({f: 740, type: 'square', t: .11, dur: .07, vol: .035});
+      const now = ctx.currentTime + .18, o = ctx.createOscillator(), lp = ctx.createBiquadFilter(), g = ctx.createGain();
+      o.type = 'sawtooth'; o.frequency.setValueAtTime(62, now); o.frequency.exponentialRampToValueAtTime(190, now + .75);
+      lp.type = 'lowpass'; lp.frequency.value = 520;
+      g.gain.setValueAtTime(0, now); g.gain.linearRampToValueAtTime(.09, now + .08); g.gain.exponentialRampToValueAtTime(.0001, now + .85);
+      o.connect(lp); lp.connect(g); g.connect(out); o.start(now); o.stop(now + .9);
+      noise({t: .18, dur: .7, vol: .04, f: 500, f2: 1600, q: .6, attack: .1});
+    },
+    cash() { if (!ok()) return; noise({dur: .05, vol: .12, f: 3500, q: 1}); glass(2637, .06, .1, 1.2); glass(3520, .14, .08, 1.4); tone({f: 180, f2: 120, t: .02, dur: .1, vol: .1}); },
     trash() { if (!ok()) return; for (let i = 0; i < 6; i++) noise({t: i * .028, dur: .045, vol: .09, f: 2400 - i * 260, q: .9}); tone({f: 240, f2: 90, t: .12, dur: .2, vol: .16}); },
     legend() { if (!ok()) return; [1318.5, 1661.2, 1975.5, 2637].forEach((f, i) => glass(f, i * .085, .11, 1.4)); },
     rip() { if (!ok()) return; for (let i = 0; i < 9; i++) noise({t: i * .022, dur: .03, vol: .12 + Math.random() * .08, f: 2600 + Math.random() * 1800, q: 1.2}); noise({dur: .26, vol: .06, f: 1800, f2: 5000, type: 'highpass'}); },
@@ -1058,7 +1091,7 @@ function cupSVG(o, opts = {}) {
 const grid = $('#grid');
 const STATUS = {pending: 'Oczekuje', accepted: 'Przyjęte', declined: 'Odrzucone'};
 const rank = o => ({pending: 0, accepted: 1, declined: 2}[o.status]);
-const sorted = () => orders.slice().sort((a, b) => rank(a) - rank(b) || (a.status === 'pending' ? a.createdAt - b.createdAt : (b.decidedAt || 0) - (a.decidedAt || 0)));
+const sorted = () => orders.filter(o => o.status !== 'shipped').sort((a, b) => rank(a) - rank(b) || (a.status === 'pending' ? a.createdAt - b.createdAt : (b.decidedAt || 0) - (a.decidedAt || 0)));
 const visible = () => sorted().filter(o => filter === 'all' || o.status === filter);
 const initials = n => n.split(/\s+/).map(w => w[0]).slice(0, 2).join('').toUpperCase();
 const avatar = n => { let h = 0; for (const ch of n) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return AVATARS[h % AVATARS.length]; };
@@ -1090,7 +1123,26 @@ function cardHTML(o) {
       <button class="btn btn-accept" data-act="accept">${use('i-check')}Przyjmij</button></div>`;
   else if (o.status === 'accepted') actions = `<div class="actions">
       ${o.physical ? `<button class="btn btn-ghost" data-act="legend">${use('i-list')}Kolory</button>` : `<button class="btn btn-ghost" data-act="replay">${use('i-sparkle')}Powtórka</button>`}
-      <button class="btn btn-ghost" data-act="print">${use('i-printer')}${o.printed ? 'Drukuj ponownie' : 'Etykieta'}</button></div>
+      <button class="btn btn-ghost" data-act="print">${use('i-printer')}${o.printed ? 'Drukuj ponownie' : 'Etykieta'}</button>
+      <button class="btn btn-ship" data-act="ship" aria-label="Wyślij zamówienie">
+        <span class="ship-lbl">${use('i-truck')}Wyślij</span>
+        <span class="ship-scene" aria-hidden="true">
+          <span class="ship-road"></span>
+          <span class="ship-rig">
+            <svg class="ship-truck" viewBox="0 0 40 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+              <path d="M2 13h22v4H2z" fill="currentColor" fill-opacity=".2"/>
+              <path d="M24 17V6h7l5 5.5V17z"/>
+              <path d="M26.5 8.4h3.7l3 3.2h-6.7z" fill="currentColor" fill-opacity=".4" stroke-width="1.1"/>
+              <path d="M1.5 17h35.5"/>
+              <circle cx="9" cy="18.5" r="2.6" fill="#2A1C19"/><circle cx="30" cy="18.5" r="2.6" fill="#2A1C19"/>
+            </svg>
+            <svg class="ship-box" viewBox="0 0 12 11" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round">
+              <rect x=".9" y=".9" width="10.2" height="9.2" rx="1.2" fill="currentColor" fill-opacity=".22"/><path d="M6 .9v3.6M4.3 .9h3.4"/>
+            </svg>
+          </span>
+          <span class="ship-done">${use('i-check')}Wysłano</span>
+        </span>
+      </button></div>
       <div class="stamp">Przyjęte o ${hhmm(o.decidedAt)}${o.printed ? ' · <b>etykieta wydrukowana</b>' : ''}</div>`;
   else actions = `<div class="actions"><button class="btn btn-ghost" data-act="restore">Przywróć</button><button class="btn btn-del" data-act="delete">${use('i-trash')}Usuń</button></div>
       <div class="stamp">Odrzucone o ${hhmm(o.decidedAt)} · zwrot ${money(p.total)}</div>`;
@@ -1186,22 +1238,27 @@ function animateNum(el, to, fmt) {
   el._raf = requestAnimationFrame(stepf);
 }
 function updateMeta() {
-  const c = {all: orders.length, pending: 0, accepted: 0, declined: 0};
-  orders.forEach(o => c[o.status]++);
+  const c = {all: 0, pending: 0, accepted: 0, declined: 0, shipped: 0};
+  orders.forEach(o => { c[o.status]++; if (o.status !== 'shipped') c.all++; });
   $$('[data-count]').forEach(el => el.textContent = c[el.dataset.count] || '');
   const pend = orders.filter(o => o.status === 'pending');
   const acc = orders.filter(o => o.status === 'accepted');
-  const rev = acc.reduce((s, o) => s + priceOf(o).total, 0);
+  const done = orders.filter(o => o.status === 'accepted' || o.status === 'shipped');
+  const sold = done.filter(o => !o.cleared);
+  const rev = sold.reduce((s, o) => s + priceOf(o).total, 0);
   const pendVal = pend.reduce((s, o) => s + priceOf(o).total, 0);
-  const allBeads = acc.flatMap(o => o.beads || []);
+  const allBeads = done.flatMap(o => o.beads || []);
   const rare = allBeads.filter(b => b.r >= 2).length;
   animateNum($('#stPending'), c.pending, v => Math.round(v));
   animateNum($('#stAccepted'), c.accepted, v => Math.round(v));
   animateNum($('#stRevenue'), rev, v => moneyShort(Math.round(v * 100) / 100));
   animateNum($('#stItems'), allBeads.length, v => Math.round(v));
   $('#stPendingSub').textContent = c.pending ? `${money(pendVal)} w kolejce` : 'kolejka pusta';
-  $('#stAcceptedSub').textContent = `${acc.filter(o => o.printed).length} z etykietą`;
-  $('#stRevenueSub').textContent = acc.length ? `śr. ${money(rev / acc.length)}` : 'jeszcze nic';
+  $('#stAcceptedSub').textContent = `${c.shipped} ${plural(c.shipped, 'wysłane', 'wysłane', 'wysłanych')} · ${acc.filter(o => o.printed).length} z etykietą`;
+  const clearedAt = store.get('ssb.revClearedAt', null);
+  $('#stRevenueSub').textContent = sold.length ? `śr. ${money(rev / sold.length)}` : clearedAt ? `wyzerowano o ${hhmm(clearedAt)}` : 'jeszcze nic';
+  const rb = $('#clearRevBtn');
+  if (rb && !rb.classList.contains('armed')) { rb.textContent = rev ? `Wyzeruj utarg (${money(rev)})` : 'Utarg jest wyzerowany'; rb.disabled = !rev; rb.style.opacity = rev ? '' : .5; }
   $('#stItemsSub').textContent = rare ? `${rare} epickich i legend` : 'bez rzadkich trafień';
   $('#pulse').style.display = c.pending ? '' : 'none';
   const cd = $('#clearDeclined'), showClear = filter === 'declined' && c.declined > 0;
@@ -1312,8 +1369,49 @@ grid.addEventListener('click', async e => {
     deleteOrders([o.id]);
   } else if (act === 'legend') {
     Sound.tap(); openSheet('legend');
+  } else if (act === 'ship') {
+    shipOrder(o, b, card);
   }
 });
+
+/* ---------------- Shipping ---------------- */
+async function shipOrder(o, btn, card) {
+  card.dataset.busy = 1;
+  btn.classList.add('shipping');
+  const lbl = $('.ship-lbl', btn), rig = $('.ship-rig', btn), box = $('.ship-box', btn), truck = $('.ship-truck', btn), done = $('.ship-done', btn);
+  const anim = (el, kf, opt) => reduced ? Promise.resolve() : el.animate(kf, Object.assign({fill: 'forwards'}, opt)).finished;
+  Sound.tap();
+  anim(lbl, [{opacity: 1, transform: 'none'}, {opacity: 0, transform: 'translateY(-10px)'}], {duration: 220, easing: 'ease-in'});
+  rig.style.visibility = 'visible';
+  Sound.roll();
+  await anim(rig, [{transform: 'translateX(-150px)'}, {transform: 'translateX(5px)', offset: .78}, {transform: 'translateX(-1px)', offset: .9}, {transform: 'none'}], {duration: 560, easing: 'cubic-bezier(.2,.8,.2,1)'});
+  box.style.visibility = 'visible';
+  Sound.toss();
+  await anim(box, [
+    {transform: 'translate(-78px,8px) rotate(-240deg) scale(.7)', opacity: 0},
+    {opacity: 1, offset: .12},
+    {transform: 'translate(-40px,-22px) rotate(-110deg) scale(1)', offset: .5},
+    {transform: 'translate(0,-2px) rotate(-8deg)', offset: .88},
+    {transform: 'translate(0,0) rotate(0)', opacity: 1}
+  ], {duration: 560, easing: 'cubic-bezier(.33,.6,.45,1)'});
+  Sound.thud(); haptic(12);
+  anim(truck, [{transform: 'none'}, {transform: 'translateY(1.5px) scaleY(.88)', offset: .35}, {transform: 'translateY(-.5px) scaleY(1.04)', offset: .7}, {transform: 'none'}], {duration: 260});
+  if (!reduced) box.animate([{transform: 'none'}, {transform: 'translateY(1.5px)', offset: .35}, {transform: 'none'}], {duration: 260});
+  await wait(reduced ? 0 : 280);
+  Sound.drive(); btn.classList.add('driving');
+  await anim(rig, [{transform: 'none'}, {transform: 'translateX(-7px)', offset: .16}, {transform: 'translateX(300px)'}], {duration: 780, easing: 'cubic-bezier(.55,0,.85,.35)'});
+  btn.classList.remove('driving');
+  Sound.accept();
+  await anim(done, [{opacity: 0, transform: 'translateY(8px) scale(.96)'}, {opacity: 1, transform: 'none'}], {duration: 300, easing: 'cubic-bezier(.3,1.4,.5,1)'});
+  await wait(reduced ? 0 : 520);
+  await anim(card, [{opacity: 1, transform: 'none'}, {opacity: 0, transform: 'translateX(46px) scale(.95)', filter: 'blur(2px)'}], {duration: 340, easing: 'cubic-bezier(.5,0,.75,0)'});
+  card.dataset.leaving = 1;
+  o.status = 'shipped'; o.shippedAt = Date.now();
+  const shipped = orders.filter(x => x.status === 'shipped' && x.cleared).sort((a, b) => a.shippedAt - b.shippedAt);
+  if (shipped.length > 250) { const drop = new Set(shipped.slice(0, shipped.length - 250).map(x => x.id)); orders = orders.filter(x => !drop.has(x.id)); }
+  save(); render();
+  toast('Wysłano zamówienie', `#${o.id} · ${o.name}`, {label: 'Cofnij', fn: () => { o.status = 'accepted'; o.shippedAt = null; if (!orders.includes(o)) orders.push(o); Sound.pop(); save(); render(); }});
+}
 
 /* ---------------- Deleting declined orders ---------------- */
 async function deleteOrders(ids) {
@@ -1638,6 +1736,30 @@ Object.entries(STEP_FIELDS).forEach(([k, sel]) => $(sel).addEventListener('chang
 }));
 $('#sFreq').addEventListener('focus', e => e.target.value = S.freq);
 $('#sFreq').addEventListener('blur', () => syncSteppers());
+$('#clearRevBtn').onclick = e => {
+  const b = e.currentTarget;
+  const ids = orders.filter(o => (o.status === 'accepted' || o.status === 'shipped') && !o.cleared).map(o => o.id);
+  if (!ids.length) return;
+  if (!b.classList.contains('armed')) {
+    b.classList.add('armed'); b.textContent = 'Stuknij ponownie, aby wyzerować'; Sound.tap();
+    clearTimeout(b._t); b._t = setTimeout(() => { b.classList.remove('armed'); updateMeta(); }, 3000);
+    return;
+  }
+  b.classList.remove('armed'); clearTimeout(b._t);
+  const prevAt = store.get('ssb.revClearedAt', null);
+  orders.forEach(o => { if (ids.includes(o.id)) o.cleared = true; });
+  store.set('ssb.revClearedAt', Date.now());
+  save(); closeSheet();
+  setTimeout(() => {
+    Sound.cash(); updateMeta();
+    const tile = $('#stRevenue').closest('.stat');
+    if (!reduced) tile.animate([{transform: 'none'}, {transform: 'scale(.95)', offset: .3}, {transform: 'scale(1.03)', offset: .65}, {transform: 'none'}], {duration: 520, easing: 'ease-out'});
+    toast('Utarg wyzerowany', 'Licznik zaczyna od 0 zł.', {label: 'Cofnij', fn: () => {
+      orders.forEach(o => { if (ids.includes(o.id)) o.cleared = false; });
+      store.set('ssb.revClearedAt', prevAt); Sound.pop(); save(); updateMeta();
+    }});
+  }, 350);
+};
 $('#delDeclinedBtn').onclick = e => {
   const b = e.currentTarget, ids = declinedIds();
   if (!ids.length) return;
@@ -1691,7 +1813,7 @@ sheetSet.addEventListener('click', e => {
 $('#resetBtn').onclick = e => {
   const b = e.currentTarget;
   if (!b.classList.contains('armed')) { b.classList.add('armed'); b.textContent = 'Stuknij ponownie, aby potwierdzić'; Sound.tap(); clearTimeout(b._t); b._t = setTimeout(() => { b.classList.remove('armed'); b.textContent = 'Przywróć przykładowe zamówienia'; }, 3000); return; }
-  orders = seed(); save(); closeSheet(); Sound.pop();
+  orders = seed(); store.set('ssb.revClearedAt', null); save(); closeSheet(); Sound.pop();
   $$('.card', grid).forEach(c => c.remove());
   render({stagger: true, instant: true});
   toast('Dane przywrócone', 'Wczytano przykładowe zamówienia.');
